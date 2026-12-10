@@ -50,7 +50,14 @@ Besides the device and build requirements ([README.md](../README.md),
 
 - a device whose Vulkan driver metal2vulkan's runtime accepts (it checks a floor of
   features as it starts). Tested on one phone: Adreno 840 (Qualcomm's driver, Vulkan
-  1.4.295), Android 16;
+  1.4.295), Android 16; and one without `VK_EXT_robustness2`, a Mali-G925-Immortalis MC12
+  (MediaTek MT6991, ARM's driver r49p1, Vulkan 1.3.278), Android 16. The floor takes the
+  features the translator can refuse a single function for as optional, and enables them
+  where the device reports them; where it reports no `nullDescriptor`, a descriptor nothing
+  is bound to holds a stand-in of its class that the runtime makes (`metal2vulkan-runtime`'s
+  `dummies.rs`), whose answers differ from a null descriptor's as that module's documentation
+  says. On that phone the guide's GPU check passes, and iOS boots to the Home Screen on the
+  GPU;
 - [rustup](https://rustup.rs). The reims-vgpu working copy names its toolchain (a dated
   nightly, installed on first use); that toolchain needs the Android target:
   `rustup target add aarch64-linux-android` run inside `work/src/reims-vgpu`.
